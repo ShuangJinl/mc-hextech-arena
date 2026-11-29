@@ -1,0 +1,53 @@
+plugins { id 'fabric-loom' version '1.7.4'; id 'maven-publish' }
+version = '0.4.8'
+group = 'dev.hexarena'
+base { archivesName = 'hextech-arena' }
+repositories {
+    mavenCentral()
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21'
+    mappings 'net.fabricmc:yarn:1.21+build.9:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.102.0+1.21'
+    modImplementation 'software.bernie.geckolib:geckolib-fabric-1.21:4.5.8'
+    modImplementation files('libs/hexmayhem-0.1.0-dev.jar')
+    modCompileOnly files('libs/ModernUI-Fabric-1.21.1-3.13.0.1-universal.jar')
+    modLocalRuntime files('libs/ModernUI-Fabric-1.21.1-3.13.0.1-universal.jar','libs/ForgeConfigAPIPort-v21.0.8-1.21-Fabric.jar')
+    modLocalRuntime files('libs/lithium-fabric-mc1.21-0.13.1.jar')
+    runtimeOnly fileTree(dir: 'libs/dev-runtime', include: ['*.jar'])
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+test { useJUnitPlatform() }
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+loom {
+    mods {
+        hexarena { sourceSet sourceSets.main }
+        hexarena_tests { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            name 'Arena headless integration tests'
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            vmArg "-Dfabric-api.gametest.report-file=${projectDir}/../../work/gametest-report.xml"
+            runDir '../../work/gametest-run'
+        }
+        clientSmoke {
+            client()
+            name 'Model resource smoke test (no custom UI)'
+            source sourceSets.gametest
+            vmArg '-Dhexarena.clientSmoke=true'
+            runDir '../../work/client-smoke'
+        }
+    }
+}

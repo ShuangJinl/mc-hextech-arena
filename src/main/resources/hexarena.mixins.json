@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "dev.hexarena.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "HungerMixin",
+    "DamageMixin",
+    "HexGameMixin",
+    "HexLobbyMixin",
+    "HexStatsMixin",
+    "EnchantmentComponentMixin",
+    "EnchantmentBuilderMixin",
+    "ForgeAttributeMixin",
+    "EnchantmentNameMixin",
+    "ArenaEntityCollisionMixin",
+    "ArenaArrowMixin",
+    "LithiumArenaCollisionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

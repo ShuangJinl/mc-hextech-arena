@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"hexarena_tests","version":"1","environment":"*","entrypoints":{"fabric-gametest":["dev.hexarena.ArenaIntegrationTest"],"client":["dev.hexarena.ArenaClientSmoke"]},"depends":{"hexarena":"*","fabric-gametest-api-v1":"*"}}

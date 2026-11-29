@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "hexarena",
+  "version": "0.4.8",
+  "name": "Hextech Arena",
+  "description": "Minecraft 1.21 single-lane arena match framework",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.hexarena.HexArena"
+    ],
+    "client": [
+      "dev.hexarena.client.ArenaClient"
+    ]
+  },
+  "mixins": [
+    "hexarena.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "1.21",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.5.8 <5",
+    "hexmayhem": "0.1.0"
+  },
+  "recommends": {
+    "modernui": "*"
+  }
+}
